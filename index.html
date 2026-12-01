@@ -13,10 +13,13 @@
   h1 { font-size: 26px; font-weight: 700; letter-spacing: .5px; }
   .sub { color: #8b949e; margin-top: 8px; font-size: 14px; }
   ul { list-style: none; margin-top: 28px; display: grid; gap: 10px; }
-  li a { display: block; padding: 15px 18px; border-radius: 12px;
-         background: #111827; border: 1px solid #1f2a3a; color: #58a6ff;
-         text-decoration: none; font-size: 15px; transition: .15s; }
+  li a { display: flex; align-items: center; gap: 14px; padding: 15px 18px; border-radius: 12px;
+         background: #111827; border: 1px solid #1f2a3a; text-decoration: none; transition: .15s; }
   li a:hover { background: #16213a; border-color: #2f4160; transform: translateY(-1px); }
+  .id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px;
+        color: #3fb950; background: #0d1117; border: 1px solid #1f2a3a;
+        padding: 3px 9px; border-radius: 7px; flex-shrink: 0; }
+  .title { color: #58a6ff; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .empty { color: #8b949e; margin-top: 28px; }
   footer { margin-top: 36px; color: #6e7681; font-size: 12px; }
 </style>
@@ -26,10 +29,9 @@
   <h1>🧩 HTML 预览中心</h1>
   <p class="sub">所有页面均由 html2link 自动发布</p>
   <ul>
-    <li><a href="demo/">demo</a></li>
-    <li><a href="emberwick-demo-zh-mobile/">emberwick-demo-zh-mobile</a></li>
+    <li><a href="0000001/"><span class="id">0000001</span><span class="title">余烬之芯 Emberwick — 汉化触控版</span></a></li>
   </ul>
-  <footer>共 2 个页面 · Powered by GitHub Pages</footer>
+  <footer>共 1 个页面 · Powered by GitHub Pages</footer>
 </div>
 </body>
 </html>
