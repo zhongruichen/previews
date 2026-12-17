@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天穹圣城 · Celestial Citadel</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #1b2845;
+      font-family: "Noto Serif SC", "Songti SC", "Georgia", serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #app-canvas-host {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #app-canvas-host canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    [data-video-export="true"] #viewpoint-ui-root {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/main-CkHjQ6Gh.js"></script>
+</head>
+<body>
+  <div id="app-canvas-host"></div>
+  <div id="viewpoint-ui-root"></div>
+</body>
+</html>
