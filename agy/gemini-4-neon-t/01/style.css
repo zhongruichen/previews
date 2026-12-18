@@ -1,0 +1,193 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #b9d7ee;
+  font-family: "Noto Serif CJK SC", "Noto Serif CJK JP", "Songti SC", "Hiragino Mincho ProN", serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: grab;
+}
+
+#scene-canvas:active {
+  cursor: grabbing;
+}
+
+/* Subtle washi-and-ink viewpoint switcher (only UI element in the experience) */
+.vp-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+body.export-mode .vp-dock {
+  display: none !important;
+}
+
+.vp-bar {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(252, 246, 236, 0.86);
+  border: 1.5px solid rgba(72, 48, 42, 0.34);
+  box-shadow: 0 6px 20px rgba(42, 28, 36, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.vp-icon-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #462f2a;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.vp-icon-btn:hover {
+  background: rgba(196, 68, 44, 0.12);
+  color: #b53822;
+}
+
+.vp-current {
+  border: none;
+  background: transparent;
+  color: #3a2623;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 4px 12px 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: background 0.18s ease;
+}
+
+.vp-current:hover {
+  background: rgba(72, 48, 42, 0.07);
+}
+
+.vp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c84228;
+  box-shadow: 0 0 0 2px rgba(200, 66, 40, 0.22);
+  flex-shrink: 0;
+}
+
+.vp-caret {
+  font-size: 10px;
+  color: rgba(70, 47, 42, 0.6);
+  transition: transform 0.22s ease;
+}
+
+.vp-dock.open .vp-caret {
+  transform: rotate(180deg);
+}
+
+.vp-drawer {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition: opacity 0.2s ease, transform 0.22s ease;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(112px, auto));
+  gap: 5px;
+  padding: 9px;
+  border-radius: 14px;
+  background: rgba(252, 246, 236, 0.92);
+  border: 1.5px solid rgba(72, 48, 42, 0.34);
+  box-shadow: 0 12px 30px rgba(38, 25, 34, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  max-width: calc(100vw - 28px);
+}
+
+.vp-dock.open .vp-drawer {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.vp-item {
+  border: 1px solid transparent;
+  background: rgba(255, 252, 247, 0.55);
+  color: #412b26;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.vp-item:hover {
+  background: rgba(212, 84, 52, 0.1);
+  border-color: rgba(196, 68, 44, 0.28);
+  color: #9e2f1b;
+}
+
+.vp-item.active {
+  background: #c4432a;
+  color: #fffaf2;
+  border-color: #9e2f1b;
+}
+
+.vp-num {
+  font-size: 10px;
+  opacity: 0.58;
+  font-family: "Noto Sans CJK SC", sans-serif;
+  min-width: 14px;
+}
+
+.vp-item.active .vp-num {
+  opacity: 0.88;
+}
+
+.vp-fade {
+  position: fixed;
+  inset: 0;
+  background: #f5e9d6;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+}

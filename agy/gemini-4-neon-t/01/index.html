@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>秋日神社旁的观星画室</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three/three.module.js",
+        "three/addons/": "./lib/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <nav id="vp-dock" class="vp-dock" aria-label="观景点切换">
+    <div id="vp-drawer" class="vp-drawer" role="list"></div>
+    <div class="vp-bar">
+      <button id="vp-prev" class="vp-icon-btn" type="button" title="上一个观景点 (← / [)" aria-label="上一个观景点">‹</button>
+      <button id="vp-toggle" class="vp-current" type="button" aria-expanded="false" title="展开观景点列表 (V)">
+        <span class="vp-dot" aria-hidden="true"></span>
+        <span id="vp-label" class="vp-label">全景</span>
+        <span class="vp-caret" aria-hidden="true">▴</span>
+      </button>
+      <button id="vp-next" class="vp-icon-btn" type="button" title="下一个观景点 (→ / ])" aria-label="下一个观景点">›</button>
+    </div>
+  </nav>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
