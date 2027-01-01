@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>SF Racing</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0b0d;color:#f2f1ee;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+.lite-cover{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#0a0b0d;font:500 16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.lite-cover[hidden]{display:none}
+.lite-cover b{font-size:24px}.lite-cover b i{color:#e8432e}
+.lite-cover button{min-height:46px;padding:0 24px;border:0;border-radius:4px;background:#e8432e;color:#fff;font-family:inherit;font-size:17px;font-weight:600}
+#lite-dbg{position:fixed;left:50%;bottom:4px;transform:translateX(-50%);z-index:250;font:11px/1.3 monospace;background:rgba(0,0,0,.6);padding:2px 6px;pointer-events:none;white-space:pre}
+</style>
+<script>
+window.__liteCfg = {"v":"12","addons":["look","props","city","life","traffic","hud","run"],"drive":"real","built":"2027-01-01T02:58:07.115Z","collide":"collide.js","pre":["world/world.json","world/rmyced6v7/far/bridge.glb","world/rmyced6v7/far/outer.glb","world/rmyced6v7/far/inner.glb"],"preHome":["world/rmyced6v7/t/4_-10.col","world/rmyced6v7/t/4_-10.glb","world/rmyced6v7/t/5_-10.col","world/rmyced6v7/t/5_-10.glb","world/rmyced6v7/t/3_-10.col","world/rmyced6v7/t/3_-10.glb","world/rmyced6v7/t/4_-11.col","world/rmyced6v7/t/4_-11.glb","world/rmyced6v7/t/5_-11.col","world/rmyced6v7/t/5_-11.glb"],"preImg":["look/sky.jpg","look/env.png","look/waves.png"],"cars":["models","roadster26"],"spots":[{"id":"marina","x":1248.5,"y":3.1,"z":-2444.9,"heading":260.6},{"id":"lombard","x":1888.6,"y":13.3,"z":-1799.6,"heading":260.6},{"id":"crissy","x":-221.6,"y":3.9,"z":-2075.5,"heading":250},{"id":"presidio","x":-1237.4,"y":41,"z":-2090.1,"heading":289.9},{"id":"toll","x":-1965.3,"y":59.5,"z":-2733,"heading":337.8},{"id":"bridge","x":-2084.7,"y":81,"z":-3777.4,"heading":354.5}]};
+(function () {
+  var C = window.__liteCfg, q = new URLSearchParams(location.search), sent = {}, ua = navigator.userAgent || '';
+  // Relative base even when the page is opened as /m without the trailing slash.
+  if (!/\/$|\.html?$/.test(location.pathname)) { var b = document.createElement('base'); b.href = location.pathname + '/'; document.head.appendChild(b); }
+  var local = /^(localhost|127\.|\[::1\])/.test(location.hostname);
+  var quiet = q.get('lt') === '0' || (q.get('lt') !== '1' && ((navigator.webdriver && !local) || /bot|crawl|spider/i.test(ua)));
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var inapp = /FBAN|FBAV|FB_IAB|Instagram|Twitter|musical_ly|Bytedance|TikTok|Snapchat|LinkedInApp|Line\/|MicroMessenger|GSA\/|Pinterest|Reddit|Discord|; wv\)/i.test(ua) || (ios && !/Safari\//.test(ua) && !navigator.standalone);
+  var os = ios ? (inapp ? 'iosapp' : 'ios') : /Android/i.test(ua) ? (inapp ? 'androidapp' : 'android') : 'other';
+  var L = window.__lite = { ready: false, state: { phase: 'loading' }, stats: { beacons: [], os: os } };
+  L.beacon = function (ev, val) {
+    if (sent[ev]) return; sent[ev] = 1;
+    var p = '/lt/o/' + (C.v || '1') + '/lite/mob/' + os + '/' + ev + (val === undefined ? '' : '/' + String(val).replace(/[^A-Za-z0-9_.-]+/g, '_').slice(0, 40));
+    L.stats.beacons.push(p);
+    if (quiet) return;
+    try { fetch(p, { cache: 'no-store', keepalive: true }).catch(function () {}); } catch (e) {}
+  };
+
+  L.beacon('start');
+  // Start the downloads the first frame needs while the scripts are still arriving. Each response is handed over once.
+  try {
+    var F = window.fetch && window.fetch.bind(window), pre = {}, list = (C.pre || []).slice();
+    var href = function (u) { return new URL(u, document.baseURI).href; };
+    if (!q.has('spot') && !q.has('pos') && !q.has('spawn')) list = list.concat(C.preHome || []);
+    var car = q.get('car'); try { car = car || localStorage.getItem('sflite.car'); } catch (e) {}
+    if (car && C.cars && C.cars.indexOf(car) >= 0) list.push('drive/cars/' + car + '.bin');
+    if (F && list.length && q.get('pre') !== '0') {
+      list.forEach(function (u) { var h = href(u), p = F(h); p.catch(function () {}); pre[h] = p; });
+      window.fetch = function (u, o) {
+        var h = typeof u === 'string' || u instanceof URL ? href(String(u)) : '';
+        var p = pre[h];
+        if (!p || (o && o.method && o.method !== 'GET')) return F(u, o);
+        delete pre[h];
+        return p.then(function (r) { return r.ok ? r : F(u, o); }, function () { return F(u, o); });
+      };
+      setTimeout(function () { pre = {}; }, 60000);
+    }
+    if (q.get('look') !== '0' && q.get('addons') !== '0' && q.get('q') !== 'low') (C.preImg || []).forEach(function (u) {
+      var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.crossOrigin = 'anonymous'; l.href = './' + u; document.head.appendChild(l);
+    });
+  } catch (e) {}
+  L.fail = function (why, msg) {
+    L.beacon('fail', why);
+    L.ready = false; L.state.phase = 'failed'; L.state.error = why;
+    var c = document.getElementById('lite-cover');
+    if (!c) return;
+    c.hidden = false;
+    c.innerHTML = '<b><i>SF</i> RACING</b><div></div><button type="button">Try again</button>';
+    c.children[1].textContent = msg || "The game couldn't load. Check your connection and try again.";
+    c.children[2].onclick = function () { location.reload(); };
+  };
+  addEventListener('error', function (e) {
+    if (L.booted) return;
+    if (e.target && e.target.id === 'lite-main') L.fail('script');
+    else if (e.message && /import|module|Unexpected|SyntaxError/i.test(e.message)) L.fail('script', 'This browser is too old for SF Racing. Update it and try again.');
+  }, true);
+})();
+</script>
+<script>// Falls back to the phone notice when the lite client crashes. Injected into /m/index.html after __lite exists.
+(function () {
+  var L = window.__lite, q = new URLSearchParams(location.search), st;
+  try { st = localStorage; } catch (e) { return; }
+  if (!L || !st || q.get('stay') === '1') return;
+  var K = 'sfmob.alive', now = Date.now(), gone = false;
+  var get = function (k) { try { return +st.getItem(k) || 0; } catch (e) { return 0; } };
+  var set = function (k, v) { try { if (v) st.setItem(k, String(v)); else st.removeItem(k); } catch (e) {} };
+  var out = function (why) {
+    if (gone) return; gone = true;
+    set(K, 0); set('sfmob.crash', Date.now()); set('sfmob.strikes', 0);
+    L.beacon('crash', why);
+    setTimeout(function () { location.replace('/?desktop=0'); }, 400);
+  };
+  var a = get(K);
+  if (a && now - a < 600000) {
+    // One death retries at low quality; a second within the hour gives up.
+    var n = now - get('sfmob.strikeAt') < 3600000 ? get('sfmob.strikes') : 0;
+    set('sfmob.strikes', n + 1); set('sfmob.strikeAt', now); set(K, 0);
+    if (n >= 1) return out('died');
+    L.beacon('died');
+    set('sfmob.low', now);
+  }
+  // A phone that crashed stays on low quality for a day.
+  if (now - get('sfmob.low') < 864e5) { try { sessionStorage.setItem('sflite.lost', '1'); } catch (e) {} }
+  var mark = function () { if (!gone && !dead) set(K, document.hidden ? 0 : Date.now()); };
+  mark(); setInterval(mark, 4000);
+  document.addEventListener('visibilitychange', mark);
+  addEventListener('pagehide', function () { set(K, 0); });
+  addEventListener('beforeunload', function () { set(K, 0); });
+  var b = L.beacon, lost = 0, dead = false;
+  L.beacon = function (ev, val) {
+    b.apply(this, arguments);
+    if (ev === 'lost' && ++lost >= 2) out('lost');
+    if (ev === 'fail') {
+      if (/webgl|runtime/i.test(String(val))) out(val);
+      else { dead = true; set(K, 0); }
+    }
+  };
+})();
+</script>
+<link rel="modulepreload" href="./vendor/three.js">
+<link rel="modulepreload" href="./src/audio.js">
+<link rel="modulepreload" href="./src/budget.js">
+<link rel="modulepreload" href="./src/hud.js">
+<link rel="modulepreload" href="./src/look.js">
+<link rel="modulepreload" href="./src/main.js">
+<link rel="modulepreload" href="./src/quality.js">
+<link rel="modulepreload" href="./src/shaders.js">
+<link rel="modulepreload" href="./src/textures.js">
+<link rel="modulepreload" href="./src/touch.js">
+<link rel="modulepreload" href="./src/world.js">
+<link rel="modulepreload" href="./drive/drive.js">
+<link rel="modulepreload" href="./world/collide.js">
+<link rel="modulepreload" href="./look/look.js">
+<link rel="modulepreload" href="./hud/hud.js">
+<link rel="modulepreload" href="./run/run.js">
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+<div id="lite-cover" class="lite-cover"><b><i>SF</i> RACING</b></div>
+<script src="./touch/touch.js"></script>
+<script type="module" id="lite-main" src="./src/main.js"></script>
+</body>
+</html>
